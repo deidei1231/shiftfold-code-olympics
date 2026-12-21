@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>ShiftFold — Keep the real order</title>
+<link rel="stylesheet" href="./web/styles.css"><script type="module" src="./web/app.mjs"></script>
+</head>
+<body><main class="shell">
+<header><p class="eyebrow">◆ &nbsp; ShiftFold / Precision</p>
+<h1>When the clock goes back,<br><em>time still moves forward.</em></h1>
+<p class="intro">Reconstruct the real order of events across a clock change. Compare elapsed time with what the clock on the wall seems to say.</p></header>
+<noscript><p>Enable JavaScript to use this local-only tool.</p></noscript>
+<div class="layout">
+<section class="panel" aria-labelledby="input-title"><h2 id="input-title">01 / Input</h2>
+<form id="timeline-form">
+<label for="zone">Display time zone</label>
+<input id="zone" value="Australia/Sydney" maxlength="100" spellcheck="false" autocomplete="off" aria-describedby="zone-help">
+<p class="hint" id="zone-help">Use an IANA name such as Australia/Sydney or UTC.</p>
+<label for="events">Events (JSON)</label>
+<textarea id="events" rows="12" maxlength="140000" spellcheck="false" aria-describedby="input-help"></textarea>
+<p class="hint" id="input-help">Each event needs an <code>id</code>, a <code>label</code> and an <code>at</code> with <code>Z</code> or an explicit UTC offset.</p>
+<div class="actions"><button type="submit">Compare clocks</button><button type="button" class="secondary" id="sample">Load Sydney example</button></div>
+</form></section>
+<section class="panel" aria-labelledby="output-title"><h2 id="output-title">02 / Timeline</h2>
+<p id="status" role="status"></p>
+<section id="errors" tabindex="-1" hidden aria-labelledby="error-title"><h3 id="error-title">Check your input</h3><ul id="error-list"></ul></section>
+<section id="output" hidden aria-label="Timeline results">
+<div class="metrics"><div><span>Real elapsed</span><strong id="elapsed"></strong></div><div><span>Wall-clock movement</span><strong id="wall"></strong></div></div>
+<p id="change-note"></p><ol id="rows" class="events"></ol>
+</section></section></div>
+<footer>Computed in this browser. No upload, account, or saved input.</footer>
+</main></body></html>
